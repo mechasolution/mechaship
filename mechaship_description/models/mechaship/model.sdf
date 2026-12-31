@@ -510,8 +510,8 @@
       <hull_radius>0.09</hull_radius>
       <fluid_level>0.43</fluid_level>
       <points>
-        <point>0.411 0.24 -0.06</point>
-        <point>-0.34 0.06 -0.06</point>
+        <point>0.411 0.14 -0.06</point>
+        <point>-0.34 0.14 -0.06</point>
       </points>
       <wavefield>
         <topic>/vrx/wavefield/parameters</topic>
@@ -525,8 +525,8 @@
       <hull_radius>0.09</hull_radius>
       <fluid_level>0.43</fluid_level>
       <points>
-        <point>0.411 -0.06 -0.06</point>
-        <point>-0.34 -0.24 -0.06</point>
+        <point>0.411 -0.14 -0.06</point>
+        <point>-0.34 -0.14 -0.06</point>
       </points>
       <wavefield>
         <topic>/vrx/wavefield/parameters</topic>

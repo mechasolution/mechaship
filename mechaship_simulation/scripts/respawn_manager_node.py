@@ -21,7 +21,9 @@ class RespawnManagerNode(Node):
         self.declare_parameter("x", 0.0)
         self.declare_parameter("y", 0.0)
         self.declare_parameter("z", 0.0)
-        self.declare_parameter("yaw", 0.0)
+        # ros_gz_sim create와 같은 Y 값을 사용하고 기존 yaw 설정도 지원합니다.
+        yaw = self.declare_parameter("Y", 0.0).value
+        self.declare_parameter("yaw", yaw)
         self.declare_parameter("reset_time_threshold", 0.5)
         self.declare_parameter("reset_settle_delay", 0.3)
         self.declare_parameter("respawn_delay", 0.5)

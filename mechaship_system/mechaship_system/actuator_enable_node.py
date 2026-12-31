@@ -143,17 +143,7 @@ class ActuatorEnableNode(Node):
         return mcu_ros_domain_id
 
     def __get_sbc_ros_domain_id(self) -> int:
-        result = subprocess.run(
-            [
-                "bash",
-                "-c",
-                "source /home/ubuntu/ros2_ws/install/setup.bash && echo $ROS_DOMAIN_ID",
-            ],
-            stdout=subprocess.PIPE,
-            text=True,
-        )
-        sbc_ros_domain_id = int(result.stdout.strip())
-        return sbc_ros_domain_id
+        return self.context.get_domain_id()
 
     def __watch_node_timer_callback(self):
         available_nodes = get_node_names(node=self)

@@ -1,16 +1,31 @@
 import os
 
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterFile
 
 
 def generate_launch_description():
+    # 파라미터 폴더
+    pkg_share_dir_param = os.path.join(
+        get_package_share_directory("mechaship_simulation"), "param"
+    )
+
     world_name = os.environ.get("WORLD_NAME", "empty")
-    model_name = os.environ.get("MODEL_NAME", "mechaship")
-    x = 4.5
-    y = -12.0
-    z = 0.5
-    yaw = 3.14
+    spawn_path = os.path.join(pkg_share_dir_param, f"spawn_{world_name}.yaml")
+    if not os.path.isfile(spawn_path):
+        spawn_path = os.path.join(pkg_share_dir_param, "spawn.yaml")
+
+    spawn_parameter = LaunchConfiguration("spawn_parameter", default=spawn_path)
+    spawn_launch_arg = DeclareLaunchArgument(
+        "spawn_parameter", default_value=spawn_parameter
+    )
+
+    # YAML 파일 내 환경변수(WORLD_NAME, MODEL_NAME) 치환
+    spawn_params = ParameterFile(spawn_parameter, allow_substs=True)
 
     # Gazebo에 로봇 불러오기
     spawn_entity_node = Node(
@@ -18,17 +33,7 @@ def generate_launch_description():
         package="ros_gz_sim",
         name="create",
         namespace="",
-        parameters=[
-            {
-                "world": world_name,
-                "topic": "robot_description",
-                "name": model_name,
-                "x": x,
-                "y": y,
-                "z": z,
-                "Y": yaw,
-            }
-        ],
+        parameters=[spawn_params],
         emulate_tty=True,
         # output="screen", # debug
     )
@@ -39,19 +44,11 @@ def generate_launch_description():
         package="mechaship_simulation",
         name="respawn_manager",
         namespace="",
-        parameters=[
-            {
-                "world_name": world_name,
-                "model_name": model_name,
-                "model_uri": f"model://{model_name}",
-                "x": x,
-                "y": y,
-                "z": z,
-                "yaw": yaw,
-            }
-        ],
+        parameters=[spawn_params],
         emulate_tty=True,
         # output="screen", # debug
     )
 
-    return LaunchDescription([spawn_entity_node, respawn_manager_node])
+    return LaunchDescription(
+        [spawn_launch_arg, spawn_entity_node, respawn_manager_node]
+    )

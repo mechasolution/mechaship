@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="turn_buoy">
+    <static>true</static>
+    <!-- SK-50 Ø205 × 230 mm. 수면 기준 하단 -80 mm, 단 사이 40 mm와 봉 지름 20 mm는 추정값. -->
+    <link name="float">
+      <collision name="shaft_collision">
+        <pose>0 0 0.305 0 0 0</pose>
+        <geometry><cylinder><radius>0.01</radius><length>0.93</length></cylinder></geometry>
+      </collision>
+      <visual name="shaft_visual">
+        <pose>0 0 0.305 0 0 0</pose>
+        <geometry><cylinder><radius>0.01</radius><length>0.93</length></cylinder></geometry>
+        <material><ambient>0.23 0.26 0.3 1</ambient><diffuse>0.23 0.26 0.3 1</diffuse></material>
+      </visual>
+      <collision name="float_1_collision">
+        <pose>0 0 0.035 0 0 0</pose>
+        <geometry><mesh><uri>meshes/sk50.obj</uri></mesh></geometry>
+      </collision>
+      <visual name="float_1_visual">
+        <pose>0 0 0.035 0 0 0</pose>
+        <geometry><mesh><uri>meshes/sk50.obj</uri></mesh></geometry>
+        <material><ambient>0.36 0.045 0.79 1</ambient><diffuse>0.36 0.045 0.79 1</diffuse></material>
+      </visual>
+      <collision name="float_2_collision">
+        <pose>0 0 0.305 0 0 0</pose>
+        <geometry><mesh><uri>meshes/sk50.obj</uri></mesh></geometry>
+      </collision>
+      <visual name="float_2_visual">
+        <pose>0 0 0.305 0 0 0</pose>
+        <geometry><mesh><uri>meshes/sk50.obj</uri></mesh></geometry>
+        <material><ambient>0.36 0.045 0.79 1</ambient><diffuse>0.36 0.045 0.79 1</diffuse></material>
+      </visual>
+      <collision name="float_3_collision">
+        <pose>0 0 0.575 0 0 0</pose>
+        <geometry><mesh><uri>meshes/sk50.obj</uri></mesh></geometry>
+      </collision>
+      <visual name="float_3_visual">
+        <pose>0 0 0.575 0 0 0</pose>
+        <geometry><mesh><uri>meshes/sk50.obj</uri></mesh></geometry>
+        <material><ambient>0.36 0.045 0.79 1</ambient><diffuse>0.36 0.045 0.79 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

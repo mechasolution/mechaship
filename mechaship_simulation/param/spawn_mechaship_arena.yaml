@@ -1,0 +1,19 @@
+# x, y, z는 미터, Y는 +X축 기준 반시계 방향 회전각(라디안)입니다.
+/**:
+  ros__parameters:
+    x: 4.39
+    y: -12.21
+    z: 0.5
+    Y: 3.141592653589793 # 180°
+
+/create:
+  ros__parameters:
+    world: "$(env WORLD_NAME empty)"
+    name: "$(env MODEL_NAME mechaship)"
+    topic: robot_description
+
+/respawn_manager:
+  ros__parameters:
+    world_name: "$(env WORLD_NAME empty)"
+    model_name: "$(env MODEL_NAME mechaship)"
+    model_uri: "model://$(env MODEL_NAME mechaship)"

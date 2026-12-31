@@ -9,22 +9,22 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    # 패키지 및 파라미터 폴더
+    pkg_share_dir = get_package_share_directory("mechaship_simulation")
+    pkg_share_dir_param = os.path.join(pkg_share_dir, "param")
+
     # 시뮬레이션 시간(Gazebo) 사용 여부
     use_sim_time = LaunchConfiguration("use_sim_time", default="true")
 
     # world 파일 경로
     world_path = os.path.join(
-        get_package_share_directory("mechaship_simulation"),
+        pkg_share_dir,
         "worlds",
         f"{os.environ.get('WORLD_NAME', 'empty')}.world",
     )
 
     # config 파일 경로
-    gui_config_path = os.path.join(
-        get_package_share_directory("mechaship_simulation"),
-        "param",
-        "mechaship_gui.config",
-    )
+    gui_config_path = os.path.join(pkg_share_dir_param, "mechaship_gui.config")
 
     # 로봇 형상 정보 publish
     robot_state_publisher = IncludeLaunchDescription(
@@ -54,20 +54,12 @@ def generate_launch_description():
     # Gazebo에 로봇 불러오기
     spawn_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(
-                get_package_share_directory("mechaship_simulation"),
-                "launch",
-                "spawn.launch.py",
-            )
-        )
+            os.path.join(pkg_share_dir, "launch", "spawn.launch.py")
+        ),
     )
 
     # Gazebo ROS 브릿지
-    gazebo_bridge_parameter = os.path.join(
-        get_package_share_directory("mechaship_simulation"),
-        "param",
-        "mechaship_bridge.yaml",
-    )
+    gazebo_bridge_parameter = os.path.join(pkg_share_dir_param, "mechaship_bridge.yaml")
     gazebo_bridge_node = Node(
         executable="parameter_bridge",
         package="ros_gz_bridge",
